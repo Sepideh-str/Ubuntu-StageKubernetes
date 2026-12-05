@@ -104,6 +104,13 @@ Retrieve the JWT generated for the `vault-reviewer` ServiceAccount:
 ```bash
 kubectl get secret vault-reviewer-token -n kube-system \
   -o jsonpath="{.data.token}"
+
+
+  or base64 for jwt
+
+  kubectl get secret vault-reviewer-token \
+  -n kube-system \
+  -o jsonpath='{.data.token}' | base64 -d
 ```
 
 The returned value is Base64 encoded.
